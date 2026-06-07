@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELOCITY FC – Player Database</title>
+  <link rel="stylesheet" href="players.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">⚡ VELOCITY FC</div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../economy/economy.html">Economy</a>
+      <a href="players.html" class="active">Players</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1 class="page-title">⚡ Player <span class="gold">Database</span></h1>
+    <p class="page-sub">Browse, search and scout the best players in VELOCITY FC</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <input type="text" id="searchInput" placeholder="🔍 Search player name..." oninput="filterPlayers()"/>
+    <select id="posFilter" onchange="filterPlayers()">
+      <option value="all">All Positions</option>
+      <option value="GK">Goalkeeper</option>
+      <option value="CB">Centre Back</option>
+      <option value="LB">Left Back</option>
+      <option value="RB">Right Back</option>
+      <option value="CDM">Defensive Mid</option>
+      <option value="CM">Central Mid</option>
+      <option value="CAM">Attacking Mid</option>
+      <option value="LW">Left Wing</option>
+      <option value="RW">Right Wing</option>
+      <option value="ST">Striker</option>
+    </select>
+    <select id="rarityFilter" onchange="filterPlayers()">
+      <option value="all">All Rarities</option>
+      <option value="Bronze">Bronze</option>
+      <option value="Silver">Silver</option>
+      <option value="Gold">Gold</option>
+      <option value="Legend">Legend</option>
+    </select>
+    <select id="sortFilter" onchange="filterPlayers()">
+      <option value="rating">Sort: Rating</option>
+      <option value="pace">Sort: Pace</option>
+      <option value="shooting">Sort: Shooting</option>
+      <option value="passing">Sort: Passing</option>
+      <option value="dribbling">Sort: Dribbling</option>
+      <option value="defending">Sort: Defending</option>
+      <option value="price">Sort: Price</option>
+    </select>
+    <select id="nationFilter" onchange="filterPlayers()">
+      <option value="all">All Nations</option>
+      <option value="Brazil">Brazil</option>
+      <option value="France">France</option>
+      <option value="England">England</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Argentina">Argentina</option>
+      <option value="Spain">Spain</option>
+      <option value="Germany">Germany</option>
+      <option value="Portugal">Portugal</option>
+      <option value="Senegal">Senegal</option>
+      <option value="Ghana">Ghana</option>
+    </select>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-pill">Total Players: <strong id="totalCount">0</strong></div>
+    <div class="stat-pill">Legends: <strong id="legendCount">0</strong></div>
+    <div class="stat-pill">Gold: <strong id="goldCount">0</strong></div>
+    <div class="stat-pill">Avg Rating: <strong id="avgRating">0</strong></div>
+  </div>
+
+  <!-- PLAYER GRID -->
+  <div class="player-grid" id="playerGrid"></div>
+
+  <!-- PLAYER MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-avatar" id="modalAvatar"></div>
+        <div class="modal-info">
+          <div class="modal-rarity" id="modalRarity"></div>
+          <h2 class="modal-name" id="modalName"></h2>
+          <p class="modal-meta" id="modalMeta"></p>
+          <div class="modal-price" id="modalPrice"></div>
+        </div>
+      </div>
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-traits" id="modalTraits"></div>
+      <div class="modal-actions">
+        <button class="btn-sign" id="signBtn" onclick="signPlayer()">⚡ Sign Player</button>
+        <button class="btn-scout">🔍 Add to Watchlist</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="players.js"></script>
+</body>
+</html>

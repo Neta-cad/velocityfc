@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELOCITY FC – Live Match</title>
+  <link rel="stylesheet" href="match.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">⚡ VELOCITY FC</div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../players/players.html">Players</a>
+      <a href="../economy/economy.html">Economy</a>
+      <a href="match.html" class="active">Match</a>
+    </div>
+  </nav>
+
+  <!-- PRE-MATCH SCREEN -->
+  <div class="screen" id="preMatchScreen">
+    <div class="pre-match">
+      <h1 class="pre-title">⚡ KICK OFF</h1>
+      <p class="pre-sub">Set up your match and step onto the pitch</p>
+
+      <div class="team-setup">
+        <!-- HOME TEAM -->
+        <div class="team-box home">
+          <div class="team-badge">🔵</div>
+          <input class="team-name-input" id="homeTeamName" value="VELOCITY FC" maxlength="20"/>
+          <select class="formation-select" id="homeFormation">
+            <option value="4-3-3">4-3-3</option>
+            <option value="4-4-2">4-4-2</option>
+            <option value="3-5-2">3-5-2</option>
+            <option value="4-2-3-1">4-2-3-1</option>
+            <option value="5-3-2">5-3-2</option>
+          </select>
+          <div class="team-rating">⭐ Rating: <span id="homeRating">88</span></div>
+        </div>
+
+        <div class="vs-block">
+          <div class="vs-text">VS</div>
+          <select class="difficulty-select" id="difficulty">
+            <option value="easy">🟢 Easy</option>
+            <option value="medium" selected>🟡 Medium</option>
+            <option value="hard">🔴 Hard</option>
+            <option value="legend">💀 Legend</option>
+          </select>
+          <select class="duration-select" id="matchDuration">
+            <option value="2">2 Min (Quick)</option>
+            <option value="5" selected>5 Min (Normal)</option>
+            <option value="10">10 Min (Full)</option>
+          </select>
+        </div>
+
+        <!-- AWAY TEAM -->
+        <div class="team-box away">
+          <div class="team-badge">🔴</div>
+          <input class="team-name-input" id="awayTeamName" value="RIVAL FC" maxlength="20"/>
+          <select class="formation-select" id="awayFormation">
+            <option value="4-3-3">4-3-3</option>
+            <option value="4-4-2" selected>4-4-2</option>
+            <option value="3-5-2">3-5-2</option>
+            <option value="4-2-3-1">4-2-3-1</option>
+            <option value="5-3-2">5-3-2</option>
+          </select>
+          <div class="team-rating">⭐ Rating: <span id="awayRating">85</span></div>
+        </div>
+      </div>
+
+      <div class="weather-select">
+        <p>🌤️ Stadium Conditions</p>
+        <div class="weather-options">
+          <div class="weather-opt selected" onclick="selectWeather(this,'☀️ Clear','clear')">☀️ Clear</div>
+          <div class="weather-opt" onclick="selectWeather(this,'🌧️ Rain','rain')">🌧️ Rain</div>
+          <div class="weather-opt" onclick="selectWeather(this,'❄️ Snow','snow')">❄️ Snow</div>
+          <div class="weather-opt" onclick="selectWeather(this,'🌙 Night','night')">🌙 Night</div>
+          <div class="weather-opt" onclick="selectWeather(this,'🌪️ Wind','wind')">🌪️ Wind</div>
+        </div>
+      </div>
+
+      <button class="btn-kickoff" onclick="startMatch()">⚽ KICK OFF</button>
+    </div>
+  </div>
+
+  <!-- MATCH SCREEN -->
+  <div class="screen hidden" id="matchScreen">
+
+    <!-- SCOREBOARD -->
+    <div class="scoreboard">
+      <div class="score-team home-score-team">
+        <span class="score-badge">🔵</span>
+        <span class="score-team-name" id="homeScoreName">VELOCITY FC</span>
+      </div>
+      <div class="score-center">
+        <div class="score-display">
+          <span class="score-num" id="homeGoals">0</span>
+          <span class="score-sep">:</span>
+          <span class="score-num" id="awayGoals">0</span>
+        </div>
+        <div class="match-time-display" id="matchTimeDisplay">00:00</div>
+        <div class="match-status" id="matchStatus">1ST HALF</div>
+        <div class="weather-display" id="weatherDisplay">☀️ Clear</div>
+      </div>
+      <div class="score-team away-score-team">
+        <span class="score-team-name" id="awayScoreName">RIVAL FC</span>
+        <span class="score-badge">🔴</span>
+      </div>
+    </div>
+
+    <!-- PITCH -->
+    <div class="pitch-container" id="pitchContainer">
+      <div class="pitch">
+        <!-- Lines -->
+        <div class="pitch-line center-line"></div>
+        <div class="pitch-circle center-circle"></div>
+        <div class="pitch-dot center-dot"></div>
+        <div class="penalty-box home-box"></div>
+        <div class="penalty-box away-box"></div>
+        <div class="goal home-goal"></div>
+        <div class="goal away-goal"></div>
+        <!-- Ball -->
+        <div class="ball" id="ball">⚽</div>
+        <!-- Players -->
+        <div class="pitch-player home-player" id="hp1" style="left:15%;top:45%">🔵</div>
+        <div class="pitch-player home-player" id="hp2" style="left:30%;top:20%">🔵</div>
+        <div class="pitch-player home-player" id="hp3" style="left:30%;top:45%">🔵</div>
+        <div class="pitch-player home-player" id="hp4" style="left:30%;top:70%">🔵</div>
+        <div class="pitch-player home-player" id="hp5" style="left:50%;top:30%">🔵</div>
+        <div class="pitch-player home-player" id="hp6" style="left:50%;top:60%">🔵</div>
+        <div class="pitch-player home-player" id="hp7" style="left:65%;top:20%">🔵</div>
+        <div class="pitch-player home-player" id="hp8" style="left:65%;top:45%">🔵</div>
+        <div class="pitch-player home-player" id="hp9" style="left:65%;top:70%">🔵</div>
+        <div class="pitch-player away-player" id="ap1" style="left:85%;top:45%">🔴</div>
+        <div class="pitch-player away-player" id="ap2" style="left:70%;top:20%">🔴</div>
+        <div class="pitch-player away-player" id="ap3" style="left:70%;top:70%">🔴</div>
+        <div class="pitch-player away-player" id="ap4" style="left:55%;top:45%">🔴</div>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+      <div class="control-row">
+        <button class="ctrl-btn" onclick="playerAction('shoot')">🎯 SHOOT</button>
+        <button class="ctrl-btn" onclick="playerAction('pass')">⚡ PASS</button>
+        <button class="ctrl-btn" onclick="playerAction('dribble')">🕺 DRIBBLE</button>
+      </div>
+      <div class="control-row">
+        <button class="ctrl-btn defend" onclick="playerAction('tackle')">🦶 TACKLE</button>
+        <button class="ctrl-btn defend" onclick="playerAction('press')">💨 PRESS</button>
+        <button class="ctrl-btn special" onclick="playerAction('special')">⭐ SPECIAL</button>
+      </div>
+    </div>
+
+    <!-- COMMENTARY BOX -->
+    <div class="commentary-box">
+      <div class="commentary-title">📢 LIVE COMMENTARY</div>
+      <div class="commentary-feed" id="commentaryFeed"></div>
+    </div>
+
+    <!-- MATCH EVENTS -->
+    <div class="events-panel" id="eventsPanel"></div>
+
+  </div>
+
+  <!-- HALF TIME SCREEN -->
+  <div class="screen hidden" id="halfTimeScreen">
+    <div class="halftime-card">
+      <h2 class="ht-title">⏱️ HALF TIME</h2>
+      <div class="ht-score">
+        <span id="htHomeScore">0</span>
+        <span class="ht-sep">:</span>
+        <span id="htAwayScore">0</span>
+      </div>
+      <div class="ht-teams">
+        <span id="htHomeName">VELOCITY FC</span>
+        <span>vs</span>
+        <span id="htAwayName">RIVAL FC</span>
+      </div>
+      <div class="ht-stats" id="htStats"></div>
+      <button class="btn-kickoff" onclick="startSecondHalf()">⚡ START 2ND HALF</button>
+    </div>
+  </div>
+
+  <!-- FULL TIME SCREEN -->
+  <div class="screen hidden" id="fullTimeScreen">
+    <div class="fulltime-card">
+      <div class="ft-label">FULL TIME</div>
+      <h1 class="ft-title" id="ftTitle">VICTORY!</h1>
+      <div class="ft-score">
+        <div class="ft-team">
+          <div class="ft-badge">🔵</div>
+          <div class="ft-team-name" id="ftHomeName">VELOCITY FC</div>
+          <div class="ft-goals" id="ftHomeGoals">0</div>
+        </div>
+        <div class="ft-vs">FT</div>
+        <div class="ft-team">
+          <div class="ft-badge">🔴</div>
+          <div class="ft-team-name" id="ftAwayName">RIVAL FC</div>
+          <div class="ft-goals" id="ftAwayGoals">0</div>
+        </div>
+      </div>
+      <div class="ft-reward" id="ftReward"></div>
+      <div class="ft-stats" id="ftStats"></div>
+      <div class="ft-buttons">
+        <button class="btn-kickoff" onclick="playAgain()">🔄 PLAY AGAIN</button>
+        <button class="btn-secondary-ft" onclick="goHome()">🏠 HOME</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="match.js"></script>
+</body>
+</html>

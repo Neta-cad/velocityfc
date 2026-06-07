@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VELOCITY FC – Economy Dashboard</title>
+  <link rel="stylesheet" href="economy.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">⚡ VELOCITY FC</div>
+    <div class="wallet">
+      <span>🪙 <span id="vcBalance">5,000</span> VC</span>
+      <span>💵 <span id="vcashBalance">0.00</span> V$</span>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard">
+
+    <!-- PLAYER PROFILE -->
+    <section class="profile-card">
+      <div class="avatar">⚡</div>
+      <div class="profile-info">
+        <h2 id="playerName">VELOCITY PLAYER</h2>
+        <p>Level <span id="playerLevel">1</span> · <span id="playerRank">Bronze</span></p>
+        <div class="xp-bar-wrap">
+          <div class="xp-bar" id="xpBar" style="width: 20%"></div>
+        </div>
+        <p class="xp-label">XP: <span id="xpVal">200</span> / 1000</p>
+      </div>
+    </section>
+
+    <!-- BALANCE CARDS -->
+    <section class="balance-section">
+      <div class="balance-card vc">
+        <div class="bal-icon">🪙</div>
+        <div class="bal-info">
+          <p class="bal-label">VELOCITY COINS</p>
+          <h2 class="bal-amount" id="vcDisplay">5,000 VC</h2>
+          <p class="bal-sub">Earn by playing matches & missions</p>
+        </div>
+      </div>
+      <div class="balance-card vcash">
+        <div class="bal-icon">💵</div>
+        <div class="bal-info">
+          <p class="bal-label">VELOCITY CASH</p>
+          <h2 class="bal-amount" id="vcashDisplay">$0.00</h2>
+          <p class="bal-sub">Convert coins or buy directly</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EARN COINS SECTION -->
+    <section class="earn-section">
+      <h2 class="sec-title">⚡ Earn VELOCITY Coins</h2>
+      <div class="earn-grid">
+
+        <div class="earn-card">
+          <div class="earn-top">
+            <span class="earn-icon">⚽</span>
+            <span class="earn-reward">+300 VC</span>
+          </div>
+          <h3>Win a Match</h3>
+          <p>Beat any opponent online</p>
+          <button class="earn-btn" onclick="earnCoins(300, 'Match Win')">Claim</button>
+        </div>
+
+        <div class="earn-card">
+          <div class="earn-top">
+            <span class="earn-icon">📋</span>
+            <span class="earn-reward">+150 VC</span>
+          </div>
+          <h3>Daily Login</h3>
+          <p>Log in every day for bonus coins</p>
+          <button class="earn-btn" onclick="earnCoins(150, 'Daily Login')">Claim</button>
+        </div>
+
+        <div class="earn-card">
+          <div class="earn-top">
+            <span class="earn-icon">🎯</span>
+            <span class="earn-reward">+500 VC</span>
+          </div>
+          <h3>Skill Challenge</h3>
+          <p>Complete today's skill challenge</p>
+          <button class="earn-btn" onclick="earnCoins(500, 'Skill Challenge')">Claim</button>
+        </div>
+
+        <div class="earn-card">
+          <div class="earn-top">
+            <span class="earn-icon">👥</span>
+            <span class="earn-reward">+1,000 VC</span>
+          </div>
+          <h3>Refer a Friend</h3>
+          <p>Friend joins and plays first match</p>
+          <button class="earn-btn" onclick="earnCoins(1000, 'Referral Bonus')">Claim</button>
+        </div>
+
+        <div class="earn-card">
+          <div class="earn-top">
+            <span class="earn-icon">🏆</span>
+            <span class="earn-reward">+2,500 VC</span>
+          </div>
+          <h3>Win Tournament</h3>
+          <p>Win any official tournament</p>
+          <button class="earn-btn" onclick="earnCoins(2500, 'Tournament Win')">Claim</button>
+        </div>
+
+        <div class="earn-card">
+          <div class="earn-top">
+            <span class="earn-icon">🎬</span>
+            <span class="earn-reward">+800 VC</span>
+          </div>
+          <h3>Viral Clip</h3>
+          <p>Your gameplay clip gets 1K+ views</p>
+          <button class="earn-btn" onclick="earnCoins(800, 'Viral Clip')">Claim</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONVERT SECTION -->
+    <section class="convert-section">
+      <h2 class="sec-title">💱 Convert Coins to Cash</h2>
+      <p class="convert-rate">Exchange Rate: <strong>1,000 VC = $1.00 V$</strong></p>
+      <div class="convert-box">
+        <div class="convert-input">
+          <label>VELOCITY Coins to Convert</label>
+          <input type="number" id="convertAmount" placeholder="Enter VC amount (min 1000)" min="1000" step="1000"/>
+        </div>
+        <div class="convert-arrow">→</div>
+        <div class="convert-output">
+          <label>You Will Receive</label>
+          <div class="convert-result" id="convertResult">$0.00 V$</div>
+        </div>
+      </div>
+      <button class="btn-convert" onclick="convertCoins()">⚡ Convert Now</button>
+      <p class="convert-msg" id="convertMsg"></p>
+    </section>
+
+    <!-- SPEND SECTION -->
+    <section class="spend-section">
+      <h2 class="sec-title">🛒 Spend Your Coins</h2>
+      <div class="spend-grid">
+
+        <div class="spend-card">
+          <span class="spend-icon">🎴</span>
+          <h3>Player Pack</h3>
+          <p>Random player card (Silver–Gold)</p>
+          <div class="spend-price">🪙 500 VC</div>
+          <button class="spend-btn" onclick="spendCoins(500, 'Player Pack')">Buy</button>
+        </div>
+
+        <div class="spend-card">
+          <span class="spend-icon">🏟️</span>
+          <h3>Stadium Upgrade</h3>
+          <p>Upgrade your home stadium capacity</p>
+          <div class="spend-price">🪙 2,000 VC</div>
+          <button class="spend-btn" onclick="spendCoins(2000, 'Stadium Upgrade')">Buy</button>
+        </div>
+
+        <div class="spend-card">
+          <span class="spend-icon">👕</span>
+          <h3>Custom Kit</h3>
+          <p>Design a unique jersey for your club</p>
+          <div class="spend-price">🪙 1,500 VC</div>
+          <button class="spend-btn" onclick="spendCoins(1500, 'Custom Kit')">Buy</button>
+        </div>
+
+        <div class="spend-card">
+          <span class="spend-icon">🌟</span>
+          <h3>Legend Pack</h3>
+          <p>Chance to unlock a Legend player card</p>
+          <div class="spend-price">🪙 5,000 VC</div>
+          <button class="spend-btn" onclick="spendCoins(5000, 'Legend Pack')">Buy</button>
+        </div>
+
+        <div class="spend-card">
+          <span class="spend-icon">🏆</span>
+          <h3>Tournament Entry</h3>
+          <p>Enter a prize pool tournament</p>
+          <div class="spend-price">🪙 1,000 VC</div>
+          <button class="spend-btn" onclick="spendCoins(1000, 'Tournament Entry')">Buy</button>
+        </div>
+
+        <div class="spend-card">
+          <span class="spend-icon">🧑‍🏫</span>
+          <h3>Coach Hire</h3>
+          <p>Hire a top-rated coach for your squad</p>
+          <div class="spend-price">🪙 3,000 VC</div>
+          <button class="spend-btn" onclick="spendCoins(3000, 'Coach Hire')">Buy</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WITHDRAW SECTION -->
+    <section class="withdraw-section">
+      <h2 class="sec-title">🏦 Withdraw Real Money</h2>
+      <p class="section-sub">Minimum withdrawal: <strong>$5.00 V$</strong></p>
+      <div class="withdraw-methods">
+        <div class="method-card" onclick="selectMethod('PayPal')">
+          <span>💳</span><p>PayPal</p>
+        </div>
+        <div class="method-card" onclick="selectMethod('Crypto')">
+          <span>₿</span><p>Crypto</p>
+        </div>
+        <div class="method-card" onclick="selectMethod('Bank Transfer')">
+          <span>🏦</span><p>Bank Transfer</p>
+        </div>
+        <div class="method-card" onclick="selectMethod('MTN Mobile Money')">
+          <span>📱</span><p>MTN MoMo</p>
+        </div>
+        <div class="method-card" onclick="selectMethod('Airtel Money')">
+          <span>📲</span><p>Airtel Money</p>
+        </div>
+      </div>
+      <div class="withdraw-box">
+        <input type="number" id="withdrawAmount" placeholder="Enter V$ amount (min $5)"/>
+        <button class="btn-withdraw" onclick="withdrawCash()">💵 Withdraw Now</button>
+      </div>
+      <p class="withdraw-msg" id="withdrawMsg"></p>
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+    <section class="history-section">
+      <h2 class="sec-title">📜 Transaction History</h2>
+      <div class="history-list" id="historyList">
+        <p class="empty-history">No transactions yet. Start playing to earn! ⚡</p>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="economy.js"></script>
+</body>
+</html>
